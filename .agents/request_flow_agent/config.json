@@ -1,0 +1,37 @@
+{
+    "agent_name": "Request Flow Agent",
+    "agent_id": "request_flow_agent",
+    "version": "1.0.0",
+    "description": "Orquestra solicitações de equipamentos, detecta conflitos e prioriza demandas",
+    "capabilities": [
+        "request_processing",
+        "conflict_detection",
+        "priority_management",
+        "deadline_extension",
+        "request_routing"
+    ],
+    "dependencies": [
+        "equipment_manager",
+        "approval_agent",
+        "notification_agent",
+        "audit_agent"
+    ],
+    "database_tables": [
+        "solicitacoes",
+        "conflitos_solicitacao",
+        "extensoes_prazo"
+    ],
+    "permissions_required": [
+        "request.create",
+        "request.read",
+        "request.update",
+        "request.prioritize"
+    ],
+    "config": {
+        "conflict_detection_enabled": true,
+        "auto_approval_for_non_critical": false,
+        "max_extension_requests": 3,
+        "notification_on_conflict": true,
+        "priority_algorithm": "fifo_with_unit_weight"
+    }
+}

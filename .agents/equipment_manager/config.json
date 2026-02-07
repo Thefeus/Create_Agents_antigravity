@@ -1,0 +1,34 @@
+{
+  "agent_name": "Equipment Manager",
+  "agent_id": "equipment_manager",
+  "version": "1.0.0",
+  "description": "Gerencia CRUD de equipamentos, validações e histórico completo",
+  "capabilities": [
+    "equipment_crud",
+    "serial_validation",
+    "depreciation_calculation",
+    "preventive_maintenance_alerts",
+    "inactive_equipment_detection"
+  ],
+  "dependencies": [
+    "audit_agent",
+    "notification_agent"
+  ],
+  "database_tables": [
+    "equipamentos",
+    "historico_equipamentos",
+    "tipos_equipamento"
+  ],
+  "permissions_required": [
+    "equipment.read",
+    "equipment.write",
+    "equipment.update",
+    "equipment.delete"
+  ],
+  "config": {
+    "depreciation_method": "linear",
+    "depreciation_years": 5,
+    "maintenance_alert_days": 90,
+    "inactive_threshold_days": 180
+  }
+}

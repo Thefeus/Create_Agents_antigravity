@@ -1,0 +1,38 @@
+{
+    "agent_name": "Auth Agent",
+    "agent_id": "auth_agent",
+    "version": "1.0.0",
+    "description": "Autenticação segura em 2 fases: SMS/Token e Reconhecimento Facial",
+    "capabilities": [
+        "sms_token_generation",
+        "facial_recognition",
+        "session_management",
+        "intrusion_detection",
+        "authentication_fallback"
+    ],
+    "dependencies": [
+        "notification_agent",
+        "audit_agent"
+    ],
+    "database_tables": [
+        "sessoes",
+        "tokens_autenticacao",
+        "biometria_facial",
+        "tentativas_login"
+    ],
+    "permissions_required": [
+        "auth.authenticate",
+        "auth.manage_sessions"
+    ],
+    "config": {
+        "phase": 1,
+        "sms_token_length": 6,
+        "sms_token_ttl_minutes": 10,
+        "max_attempts": 3,
+        "lockout_duration_minutes": 15,
+        "session_timeout_minutes": 120,
+        "facial_enabled": false,
+        "facial_fallback_sms": true,
+        "encryption_algorithm": "AES-256"
+    }
+}

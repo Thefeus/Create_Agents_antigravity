@@ -1,0 +1,46 @@
+{
+    "agent_name": "Reporting Agent",
+    "agent_id": "reporting_agent",
+    "version": "1.0.0",
+    "description": "Geração inteligente de insights, relatórios e análises preditivas",
+    "capabilities": [
+        "report_generation",
+        "predictive_analysis",
+        "pattern_recognition",
+        "inventory_optimization",
+        "export_pdf_excel"
+    ],
+    "dependencies": [
+        "equipment_manager",
+        "audit_agent"
+    ],
+    "database_tables": [
+        "relatorios_gerados",
+        "metricas_sistema"
+    ],
+    "permissions_required": [
+        "report.generate",
+        "report.read",
+        "report.export"
+    ],
+    "config": {
+        "report_types": [
+            "unidades",
+            "equipamentos",
+            "manutencao",
+            "movimentacoes",
+            "solicitacoes",
+            "aprovacoes",
+            "auditoria",
+            "transferencias"
+        ],
+        "export_formats": [
+            "pdf",
+            "excel",
+            "csv"
+        ],
+        "cache_enabled": true,
+        "cache_ttl_minutes": 30,
+        "scheduled_reports_enabled": true
+    }
+}

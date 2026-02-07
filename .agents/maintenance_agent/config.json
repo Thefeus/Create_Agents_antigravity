@@ -1,0 +1,37 @@
+{
+    "agent_name": "Maintenance Agent",
+    "agent_id": "maintenance_agent",
+    "version": "1.0.0",
+    "description": "Gestão completa do ciclo de manutenção com fornecedores e predição de necessidades",
+    "capabilities": [
+        "maintenance_request_management",
+        "supplier_management",
+        "cost_tracking",
+        "predictive_maintenance",
+        "maintenance_history"
+    ],
+    "dependencies": [
+        "equipment_manager",
+        "approval_agent",
+        "notification_agent",
+        "audit_agent"
+    ],
+    "database_tables": [
+        "manutencoes",
+        "fornecedores",
+        "historico_manutencoes"
+    ],
+    "permissions_required": [
+        "maintenance.create",
+        "maintenance.read",
+        "maintenance.update",
+        "maintenance.approve"
+    ],
+    "config": {
+        "predictive_enabled": true,
+        "auto_open_on_damage": true,
+        "require_cost_estimate": true,
+        "max_cost_without_master_approval": 5000,
+        "preventive_maintenance_days": 180
+    }
+}

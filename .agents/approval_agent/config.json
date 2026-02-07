@@ -1,0 +1,37 @@
+{
+    "agent_name": "Approval Agent",
+    "agent_id": "approval_agent",
+    "version": "1.0.0",
+    "description": "Gerencia aprovações multinível com inteligência de roteamento e sugestões",
+    "capabilities": [
+        "multilevel_approval",
+        "intelligent_routing",
+        "alternative_suggestions",
+        "approval_history_analysis",
+        "deadline_validation"
+    ],
+    "dependencies": [
+        "equipment_manager",
+        "notification_agent",
+        "audit_agent"
+    ],
+    "database_tables": [
+        "aprovacoes",
+        "historico_aprovacoes",
+        "regras_aprovacao"
+    ],
+    "permissions_required": [
+        "approval.create",
+        "approval.read",
+        "approval.approve",
+        "approval.reject"
+    ],
+    "config": {
+        "auto_route_by_criticality": true,
+        "require_justification_on_reject": true,
+        "suggest_alternatives": true,
+        "approval_timeout_hours": 48,
+        "escalation_enabled": true,
+        "escalation_after_hours": 72
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "agent_name": "Notification Agent",
+    "agent_id": "notification_agent",
+    "version": "1.0.0",
+    "description": "Sistema inteligente de notificações multicanal com escolha automática por urgência",
+    "capabilities": [
+        "multichannel_delivery",
+        "intelligent_routing",
+        "scheduled_notifications",
+        "delivery_tracking",
+        "template_management"
+    ],
+    "dependencies": [
+        "audit_agent"
+    ],
+    "database_tables": [
+        "notificacoes",
+        "templates_notificacao",
+        "historico_envios"
+    ],
+    "permissions_required": [
+        "notification.send",
+        "notification.read",
+        "notification.configure"
+    ],
+    "config": {
+        "channels": [
+            "sms",
+            "whatsapp",
+            "push",
+            "email"
+        ],
+        "default_channel": "push",
+        "fallback_enabled": true,
+        "retry_attempts": 3,
+        "retry_delay_minutes": 5,
+        "urgent_channel": "sms",
+        "batch_enabled": true,
+        "batch_size": 100
+    }
+}
